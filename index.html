@@ -60,6 +60,7 @@
       <div class="field"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" placeholder="Repairs needed, timing, questions"></textarea></div>
       <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true">
       <label class="consent"><input type="checkbox" id="consent"> <span>Renov8ers LLC may contact me about this property by email or phone. I can opt out at any time.</span></label>
+      <label class="consent"><input type="checkbox" id="textok"> <span>Optional: I agree that Renov8ers LLC may text me about this property at the number above, including automated texts. Consent isn't a condition of selling. Message and data rates may apply. Reply STOP to stop.</span></label>
       <button class="btn btn-primary btn-block" id="go" type="submit">Send my answer</button>
       <div class="msg err" id="err" role="alert"></div>
       <p class="fine" style="margin-top:16px;text-align:center"><a href="#" id="nothanks">No thanks, please don't contact me about this property</a></p>
@@ -117,7 +118,7 @@
   var code = RE.q('c'); if (code) { $('code').value = code.toUpperCase(); lookup(code); }
   if (RE.q('stop')) setTimeout(stop, 300);
   function fallbackMail(d) {
-    var lines = Object.keys(d).filter(function (k) { return d[k] && k !== 'consent' && k !== 'accept'; }).map(function (k) { return k + ': ' + d[k]; });
+    var lines = Object.keys(d).filter(function (k) { return d[k] && k !== 'consent' && k !== 'accept' && k !== 'text_ok'; }).map(function (k) { return k + ': ' + d[k]; });
     var href = 'mailto:renov8ersllc@gmail.com?subject=' + encodeURIComponent('My answer to offer ' + (d.code || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
     $('err').innerHTML = 'We couldn\'t send that just now. <a href="' + href + '">Email it to us instead</a> (everything is filled in), or call (516) 986-8621.';
     $('err').classList.add('show');
@@ -125,7 +126,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault(); $('err').classList.remove('show');
     var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
-    d.accept = d.decision === 'accept'; d.consent = $('consent').checked;
+    d.accept = d.decision === 'accept'; d.consent = $('consent').checked; d.text_ok = $('textok').checked && (d.phone || '').replace(/\D/g, '').length >= 10;
     if (!d.name) return err('Please add your name.');
     if (!d.email && (d.phone || '').replace(/\D/g, '').length < 10) return err('Please add an email or a phone number so we can reply.');
     if (!d.address) return err('Please add the property address.');
