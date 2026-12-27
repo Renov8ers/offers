@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-offer">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Cash Offer | Renov8ers LLC</title>
-<meta name="description" content="See your cash offer from Renov8ers LLC, accept it, or tell us the price that works for you.">
+<title>Sell Your Long Island House As-Is for Cash | Renov8ers LLC</title>
+<meta name="description" content="See your cash offer from Renov8ers LLC and how we reached the number, line by line. Accept it, or tell us the price that works for you.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#143c46">
+<script>/* an offer link opens straight on the offer, not on the home page first */
+if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'has-offer';</script>
 <link rel="preload" href="fonts/literata.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181d'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='12' fill='%23e39b2a' text-anchor='middle'%3ER8%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143c46'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='12' fill='%23f0b44c' text-anchor='middle'%3ER8%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -20,65 +20,95 @@
   <div class="contact"><span>Questions?</span><a href="tel:+15169868621">(516) 986-8621</a><a href="mailto:renov8ersllc@gmail.com">Email us</a></div>
 </div></header>
 <main id="main">
-<div class="hero"><div class="wrap">
-  <span class="eyebrow">Your cash offer</span>
-  <h1>Sell as-is, on your timeline, with no commissions.</h1>
-  <p>Enter the code from your letter to see your offer. Accept it, or tell us the price that works for you. It takes about a minute.</p>
+
+<div class="hero street home-only"><div class="wrap">
+  <h1>Sell your Long Island house the way it stands.</h1>
+  <p>We make a written cash offer and show you how we got to the number, line by line. No repairs, no showings, no commission.</p>
+  <form class="codebox" id="cf" novalidate>
+    <label for="code">Have a letter or email from us? Enter your offer code</label>
+    <div><input type="text" id="code" name="code" placeholder="R8-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-lamp" type="submit">See my offer</button></div>
+    <div class="msg err" id="cerr" role="alert"></div>
+  </form>
+  <a class="jump" href="#answer">No code? Tell us about the house</a>
 </div></div>
-<section><div class="wrap grid">
-  <aside class="card offer" id="card">
-    <div class="k">Offer for</div>
-    <div class="addr" id="o-addr">Your property</div>
-    <div class="town" id="o-town">Enter your offer code to load it</div>
-    <div class="amt" id="o-amt">$&mdash;</div>
-    <div class="amt-l" id="o-amt-l">What Renov8ers LLC offered</div>
-    <ul class="facts"><li>Sold as-is. Nothing to repair or clean</li><li>No commissions and no fees to you</li><li id="o-close">Close in about 30 days</li><li>No deposit required from you</li><li>A title company or attorney handles the closing</li></ul>
-    <div class="code"><span>Offer code</span><b id="o-code">&mdash;</b></div>
-  </aside>
-  <div class="card form" id="formbox">
+
+<div class="ohero offer-only"><div class="wrap">
+  <div>
+    <p class="lead" id="o-lead">Cash offer for</p>
+    <h1 id="o-addr">Your house</h1>
+    <p class="where" id="o-town">&nbsp;</p>
+    <div class="big-amt" id="o-amt">$&mdash;</div>
+    <p class="terms" id="o-close">Paid in full at closing, in about 30 days or on the date you choose.</p>
+    <div class="acts" id="o-acts"><a class="btn btn-lamp" href="#answer" data-pick="accept">Accept this offer</a><a class="btn btn-line" href="#answer" data-pick="counter">Suggest a different price</a></div>
+    <p class="codeline">Offer code <b id="o-code">&mdash;</b></p>
+  </div>
+  <div class="paper pull" id="sheet" hidden>
+    <h2 id="s-title">How we got to this number</h2>
+    <p class="from" id="s-from"></p>
+    <div class="split" id="s-split" aria-hidden="true"></div>
+    <ul class="lines" id="s-lines"></ul>
+  </div>
+</div></div>
+
+<section class="offer-only" id="proof" hidden><div class="wrap after">
+  <div id="salesbox"><h2>The sales we compared</h2><table class="sales" id="sales"></table><p class="src" id="s-src"></p></div>
+  <div class="pushed"><h2>Could you get more?</h2><p id="s-fair"></p></div>
+</div></section>
+
+<section class="answer" id="answer"><div class="wrap">
+  <div id="formbox">
     <form id="f" novalidate>
-      <h2>Your answer</h2><p class="sub">Your answer goes straight to our acquisitions team. We reply within one business day.</p>
-      <div class="field"><label for="code">Offer code <span class="hint">(printed on your letter)</span></label><input type="text" id="code" name="code" placeholder="R8-XXXXXX" autocomplete="off" autocapitalize="characters"></div>
-      <div class="sec">Your details</div>
-      <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
-      <div class="row2"><div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div></div>
-      <div class="sec">The property</div>
-      <div class="field"><label for="address">Property address</label><input type="text" id="address" name="address" required autocomplete="street-address"></div>
-      <div class="field"><label for="offered">What Renov8ers LLC offered</label><input type="text" id="offered" name="offered" inputmode="numeric" placeholder="$"></div>
-      <div class="choice" role="radiogroup" aria-label="Your decision">
-        <label><input type="radio" name="decision" value="accept" checked><div><b>I accept the offer</b><span>Review and sign the agreement next.</span></div></label>
-        <label><input type="radio" name="decision" value="counter"><div><b>I'd like a different price</b><span>Tell us your number below.</span></div></label>
+      <h2 class="offer-only">Your answer</h2>
+      <p class="sub offer-only" id="a-sub">Nothing is signed on this page. If you accept, you read the full agreement next and decide then.</p>
+      <h2 class="home-only">Tell us about the house</h2>
+      <p class="sub home-only">We look at recorded sales near you and write back within one business day. You don't owe us anything if you say no.</p>
+      <div class="choice offer-only" id="pick" role="radiogroup" aria-label="Your decision">
+        <label><input type="radio" name="decision" value="accept" checked><div><b>I accept the offer</b><span>Read and sign the agreement next.</span></div></label>
+        <label><input type="radio" name="decision" value="counter"><div><b>I'd like a different price</b><span>Tell us your number.</span></div></label>
       </div>
-      <div class="field" id="ask-f" hidden><label for="asking">What you want for it</label><input type="text" id="asking" name="asking" inputmode="numeric" placeholder="$"></div>
-      <div class="row2"><div class="field"><label for="timeline">When do you want to close?</label><select id="timeline" name="timeline"><option>As soon as possible</option><option>Within 30 days</option><option>1 to 3 months</option><option>I'm flexible</option></select></div>
-      <div class="field"><label for="occupancy">Who lives there now?</label><select id="occupancy" name="occupancy"><option>I do</option><option>A tenant</option><option>It's vacant</option><option>A family member</option></select></div></div>
-      <div class="row2"><div class="field"><label for="condition">Condition</label><select id="condition" name="condition"><option>Move-in ready</option><option>Needs cosmetic updates</option><option>Needs major repairs</option><option>Not livable right now</option></select></div>
-      <div class="field"><label for="owed">Mortgage or liens owed <span class="hint">(roughly)</span></label><input type="text" id="owed" name="owed" inputmode="numeric" placeholder="$0 if none"></div></div>
-      <div class="row2"><div class="field"><label for="reason">Reason for selling <span class="hint">(optional)</span></label><select id="reason" name="reason"><option value="">Prefer not to say</option><option>Inherited the home</option><option>Moving or relocating</option><option>Too many repairs</option><option>Tired landlord</option><option>Financial reasons</option><option>Downsizing</option><option>Other</option></select></div>
-      <div class="field"><label for="best_time">Best time to reach you</label><select id="best_time" name="best_time"><option>Any time</option><option>Mornings</option><option>Afternoons</option><option>Evenings</option></select></div></div>
-      <div class="field"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" placeholder="Repairs needed, timing, questions"></textarea></div>
+      <div class="field home-only"><label for="address">Property address</label><input type="text" id="address" name="address" autocomplete="street-address"></div>
+      <div class="field" id="ask-f"><label for="asking" id="ask-l">Price you'd like <span class="hint home-only">(optional)</span></label><input type="text" id="asking" name="asking" inputmode="numeric" placeholder="$"></div>
+      <div class="field"><label for="name">Your full name</label><input type="text" id="name" name="name" autocomplete="name"></div>
+      <div class="row2"><div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
+      <div class="field"><label for="phone">Phone <span class="hint">(if you'd rather talk)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div></div>
+      <details class="more"><summary>Add details about the house (optional)</summary><div>
+        <div class="row2"><div class="field"><label for="condition">Condition</label><select id="condition" name="condition"><option value="">Choose one</option><option>Move-in ready</option><option>Needs cosmetic updates</option><option>Needs major repairs</option><option>Not livable right now</option></select></div>
+        <div class="field"><label for="occupancy">Who lives there now?</label><select id="occupancy" name="occupancy"><option value="">Choose one</option><option>I do</option><option>A tenant</option><option>It's vacant</option><option>A family member</option></select></div></div>
+        <div class="row2"><div class="field"><label for="timeline">When do you want to close?</label><select id="timeline" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within 30 days</option><option>1 to 3 months</option><option>I'm flexible</option></select></div>
+        <div class="field"><label for="owed">Mortgage or liens owed <span class="hint">(roughly)</span></label><input type="text" id="owed" name="owed" inputmode="numeric" placeholder="$0 if none"></div></div>
+        <div class="field"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" placeholder="Repairs needed, timing, questions"></textarea></div>
+      </div></details>
+      <input type="hidden" id="offered" name="offered">
       <input class="hp" tabindex="-1" autocomplete="off" name="website" aria-hidden="true">
       <label class="consent"><input type="checkbox" id="consent"> <span>Renov8ers LLC may contact me about this property by email or phone. I can opt out at any time.</span></label>
-      <label class="consent"><input type="checkbox" id="textok"> <span>Optional: I agree that Renov8ers LLC may text me about this property at the number above, including automated texts. Consent isn't a condition of selling. Message and data rates may apply. Reply STOP to stop.</span></label>
+      <div id="textbox" hidden><label class="consent"><input type="checkbox" id="textok"> <span>Optional: I agree that Renov8ers LLC may text me about this property at the number above, including automated texts. Consent isn't a condition of selling. Message and data rates may apply. Reply STOP to stop.</span></label></div>
       <button class="btn btn-primary btn-block" id="go" type="submit">Send my answer</button>
       <div class="msg err" id="err" role="alert"></div>
-      <p class="fine" style="margin-top:16px;text-align:center"><a href="#" id="nothanks">No thanks, please don't contact me about this property</a></p>
+      <p class="fine offer-only" style="margin-top:14px;text-align:center"><a href="#" id="nothanks">No thanks, please don't contact me about this property</a></p>
     </form>
   </div>
+  <aside class="plain">
+    <h3>Who we are</h3><p>Renov8ers LLC is a Long Island real estate investor. We're not a licensed agent and we don't represent you.</p>
+    <h3>Why our price is below market</h3><p>We buy as-is, take on the repairs and the risk, and need to earn something. An agent may get you more.</p>
+    <h3>What happens to the contract</h3><p>We may assign it to another buyer for a fee. Your price doesn't change if we do.</p>
+    <h3>Who handles the money</h3><p>A title company or closing attorney holds the funds and does the paperwork. You put down no deposit.</p>
+    <h3>Take your time</h3><p>You're welcome to speak with an agent or attorney before you decide.</p>
+  </aside>
 </div></section>
-<section style="padding-top:8px"><div class="wrap">
-  <div class="steps">
-    <div class="step"><b>1</b><h3>Review your offer</h3><p>A firm cash number for the property as it is today.</p></div>
-    <div class="step"><b>2</b><h3>Accept or counter</h3><p>Take it, or name your price. We reply within one business day.</p></div>
-    <div class="step"><b>3</b><h3>Sign online</h3><p>Read the agreement and sign from your phone. No printing.</p></div>
-    <div class="step"><b>4</b><h3>Close with a pro</h3><p>A title company or closing attorney handles the paperwork and funds.</p></div>
-  </div>
-  <div class="honest"><b>Plain disclosure.</b> Renov8ers LLC is a real estate investor, not a licensed agent, and we do not represent you. Our offers are below full market value because we buy as-is and cover the closing costs and risk, and we may assign our contract to another buyer for a fee. You are welcome to speak with an agent or attorney before deciding.</div>
+
+<section class="how home-only"><div class="wrap">
+  <div><h2>How we set a price</h2><p class="lede">Every offer comes with this same sheet, filled in for your house. If a line looks wrong, tell us and we'll look at it again.</p></div>
+  <div class="paper"><ul class="lines">
+    <li><b>What it's worth today</b><p>Recorded sales near you and public property records. Two sources have to agree before we name a number.</p></li>
+    <li class="t-repairs"><b><i></i>Less the repairs we plan for</b><p>A standard allowance by square foot, until you tell us more about the condition.</p></li>
+    <li class="t-costs"><b><i></i>Less our costs, risk and profit</b><p>Our closing costs, taxes and insurance while we own it, the risk of buying as-is, and what we earn.</p></li>
+    <li class="t-offer"><b><i></i>Your cash offer</b><p>Paid in full at closing, on the date you choose.</p></li>
+  </ul></div>
 </div></section>
 </main>
+<div class="stick" id="stick"><b id="k-amt"></b><a class="btn btn-primary" href="#answer">Answer the offer</a></div>
 <footer><div class="wrap">
-  <div><b>Renov8ers LLC</b> · Property Acquisitions<br>Long Island, New York · (516) 986-8621 · <a href="mailto:renov8ersllc@gmail.com">renov8ersllc@gmail.com</a></div>
+  <div><b>Renov8ers LLC</b> · property acquisitions<br>Long Island, New York · (516) 986-8621 · <a href="mailto:renov8ersllc@gmail.com">renov8ersllc@gmail.com</a></div>
   <div>Renov8ers LLC is a real estate investment company, not a licensed real estate broker or agent. We buy properties for our own account and may assign our contract to another buyer. You are always free to consult an attorney or agent.</div>
 </div></footer>
 <script src="engine-config.js?v=1"></script>
@@ -86,59 +116,117 @@
 <script src="site.js?v=2"></script>
 <script>
 (function () {
-  var $ = function (id) { return document.getElementById(id); }, form = $('f'), TICK = '<div class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>';
-  function err(m) { $('err').textContent = m; $('err').classList.add('show'); }
+  var $ = function (id) { return document.getElementById(id); }, form = $('f'), root = document.documentElement, code = '', theirs = false;
+  var TICK = '<div class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>', CALL = 'call (516) 986-8621';
+  function err(m, id) { var e = $(id || 'err'); e.textContent = m; e.classList.add('show'); }
   function busy(on) { $('go').disabled = on; $('go').textContent = on ? 'Sending…' : 'Send my answer'; }
+  function month(d) { var m = /^(\d{4})-(\d\d)/.exec(d || ''); return m ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m[2] - 1] + ' ' + m[1] : ''; }
+  function home() { root.className = 'no-offer'; $('ask-f').hidden = false; }
+  function pick(v) { form.querySelector('[value=' + v + ']').checked = true; $('ask-f').hidden = v !== 'counter'; }
+
+  /* the statement: value, less repairs, less our costs, equals the offer; every line comes from the engine, none is made up here */
+  function sheet(w) {
+    if (!w || !w.kind) return;
+    $('sheet').hidden = false;
+    if (w.kind === 'ask') {
+      $('s-title').textContent = 'Why there\'s no number yet'; $('s-from').remove(); $('s-split').remove();
+      $('s-lines').outerHTML = '<p class="why-ask">' + RE.esc(w.text) + '</p><ol class="next">' + (w.next || []).map(function (x) { return '<li>' + RE.esc(x) + '</li>'; }).join('') + '</ol>';
+      return;
+    }
+    var rows = w.rows || [], less = 0, bar = '';
+    if (month(w.as_of)) $('s-from').textContent = 'From public records, ' + month(w.as_of);
+    $('s-lines').innerHTML = rows.map(function (r) {
+      var c = r.kind === 'value' ? '' : r.kind === 'offer' ? 't-offer' : (/^Repairs/.test(r.label) ? 't-repairs' : 't-costs');
+      return '<li class="' + c + '"><b>' + (c ? '<i></i>' : '') + RE.esc(r.label) + '</b><span class="a">' + (r.amount < 0 ? '\u2212' : '') + RE.money(Math.abs(r.amount)) + '</span><p>' + RE.esc(r.text) + '</p></li>';
+    }).join('');
+    var worth = Math.max(1, (rows[0] || {}).amount || 1);
+    rows.slice(1).sort(function (a, b) { return b.amount - a.amount; }).forEach(function (r) {
+      var c = r.kind === 'offer' ? 's-offer' : (/^Repairs/.test(r.label) ? 's-repairs' : 's-costs');
+      bar += '<i class="' + c + '" style="flex:' + (Math.abs(r.amount) / worth).toFixed(4) + ' 1 0"></i>';
+    });
+    $('s-split').innerHTML = bar;
+    $('proof').hidden = false; $('s-fair').textContent = w.fair || '';
+    if ((w.comps || []).length) {
+      $('sales').innerHTML = '<tbody>' + w.comps.map(function (c) { return '<tr><td>' + RE.esc(c.address) + '</td><td class="d">' + month(c.date) + '</td><td>' + RE.money(c.price) + '</td></tr>'; }).join('') + '</tbody>';
+      $('s-src').textContent = 'Source: ' + (w.comps[0].source || 'county sales records') + '.';
+    } else { $('salesbox').remove(); document.querySelector('.after').style.gridTemplateColumns = 'minmax(0, 1fr)'; document.querySelector('.after').style.maxWidth = '720px'; document.querySelector('.after').style.marginLeft = '0'; }
+  }
   function setCard(o) {
-    $('o-addr').textContent = o.address; $('o-town').textContent = [o.city, o.state].filter(Boolean).join(', ');
-    $('o-close').textContent = 'Close in about ' + (o.close_days || 30) + ' days, or the date you choose';
-    if (o.offer) { RE.countUp($('o-amt'), o.offer); $('offered').value = RE.money(o.offer); }
-    else { $('o-amt').textContent = 'Name your price'; $('o-amt-l').textContent = 'Tell us what would work for you'; selectCounter(); }
-    if (!$('address').value) $('address').value = [o.address, o.city, o.state].filter(Boolean).join(', ');
-    if (!o.open) err(o.status === 'signed' ? 'This offer is already signed. We will be in touch about closing.' : 'This offer is closed. Reply to our email if you would still like to talk.');
-  }
-  function lookup(code) {
-    if (!code) return;
+    root.className = 'has-offer'; theirs = !!o['for'];
+    document.title = (o.offer ? 'Cash offer for ' : 'About ') + o.address + ' | Renov8ers LLC';
     $('o-code').textContent = code.toUpperCase();
-    $('err').classList.remove('show');
-    function backup(msg) { RE.local(code).then(function (o) { if (o) setCard(o); else if (msg) err(msg); }); }
-    RE.call('re-offer-lookup', { code: code }).then(function (j) {
-      if (j && j.ok) setCard(j); else if (j && j.closed) err(j.error); else backup(j && j.error);
-    }).catch(function () { backup('We couldn\'t load that offer right now. Check the code, or call (516) 986-8621.'); });
+    $('o-addr').textContent = o.address; $('o-town').textContent = [o.city, o.state].filter(Boolean).join(', ');
+    $('address').value = [o.address, o.city, o.state].filter(Boolean).join(', ');
+    if (o.offer) {
+      RE.countUp($('o-amt'), o.offer); $('offered').value = RE.money(o.offer); $('k-amt').textContent = RE.money(o.offer);
+      $('o-close').textContent = 'Paid in full at closing, in about ' + (o.close_days || 30) + ' days or on ' + (theirs ? 'the date the sale needs.' : 'the date you choose.');
+      pick('accept');
+    } else {
+      $('o-lead').textContent = 'We\'d like to buy'; $('o-amt').textContent = 'What price would work for you?'; $('o-amt').classList.add('words');
+      $('o-close').textContent = 'Name your number. We\'d pay in cash, as-is, and close on the date you choose.';
+      $('o-acts').innerHTML = '<a class="btn btn-lamp" href="#answer">Name my price</a>'; $('pick').remove(); $('k-amt').textContent = 'Your price?';
+      $('stick').querySelector('a').textContent = 'Name my price'; $('ask-l').textContent = 'What you want for it'; $('a-sub').textContent = 'You get a written answer within one business day. Nothing is signed on this page.'; $('ask-f').hidden = false;
+    }
+    sheet(o.why);
+    if (theirs) document.querySelector('.plain h3 + p').textContent = 'Renov8ers LLC is a Long Island real estate investor. We\'re not a licensed agent and we don\'t represent the seller.';
+    if (!o.open) {
+      $('formbox').innerHTML = '<h2>' + (o.status === 'signed' ? 'This offer is already signed.' : 'This offer is closed.') + '</h2><p class="sub">' +
+        (o.status === 'signed' ? 'We\'ll be in touch about the closing.' : 'If you\'d still like to talk, reply to our email or ' + CALL + '.') + '</p>';
+      $('o-acts').remove(); $('stick').remove();
+    } else watch();
   }
-  function selectCounter() { form.querySelector('[value=counter]').checked = true; $('ask-f').hidden = false; }
+  function watch() {
+    if (!window.IntersectionObserver) return;
+    var hero = false, ans = false, s = $('stick');
+    function show() { s.classList.toggle('on', !hero && !ans); }
+    new IntersectionObserver(function (e) { hero = e[0].isIntersecting; show(); }).observe($('o-amt'));
+    new IntersectionObserver(function (e) { ans = e[0].isIntersecting; show(); }).observe($('answer'));
+  }
+  function lookup(c) {
+    code = c; if (!code) return;
+    function miss(msg) { home(); $('code').value = code.toUpperCase(); err(msg, 'cerr'); }
+    function backup(msg) { RE.local(code).then(function (o) { if (o) setCard(o); else miss(msg); }); }
+    RE.call('re-offer-lookup', { code: code }).then(function (j) {
+      if (j && j.ok) setCard(j); else if (j && j.closed) miss(j.error); else backup((j && j.error) || 'We couldn\'t find that code. Check the letter, or ' + CALL + '.');
+    }).catch(function () { backup('We couldn\'t load that offer right now. Try again in a minute, or ' + CALL + '.'); });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (b) pick(b.getAttribute('data-pick')); });
   form.addEventListener('change', function (e) { if (e.target.name === 'decision') $('ask-f').hidden = e.target.value !== 'counter'; });
-  $('code').addEventListener('change', function () { lookup($('code').value.trim()); });
+  $('phone').addEventListener('input', function () { $('textbox').hidden = $('phone').value.replace(/\D/g, '').length < 10; });
+  $('cf').addEventListener('submit', function (e) { e.preventDefault(); $('cerr').classList.remove('show'); var c = $('code').value.trim(); if (!c) return err('Enter the code from your letter or email. It starts with R8.', 'cerr'); lookup(c); });
   function stop(e) {
     if (e) e.preventDefault();
-    RE.call('re-offer-stop', { code: $('code').value.trim() }).catch(function () {});
-    $('formbox').innerHTML = '<div class="done">' + TICK + '<h2>Understood.</h2><p class="sub">We won\'t contact you about this property again. Thank you for your time.</p></div>';
+    RE.call('re-offer-stop', { code: code }).catch(function () {});
+    $('formbox').innerHTML = '<div class="done">' + TICK + '<h2>Understood.</h2><p class="sub">We won\'t contact you about this property again.</p></div>';
+    var s = $('stick'); if (s) s.remove();
+    $('answer').scrollIntoView();
   }
   $('nothanks').addEventListener('click', stop);
-  var code = RE.q('c'); if (code) { $('code').value = code.toUpperCase(); lookup(code); }
-  if (RE.q('stop')) setTimeout(stop, 300);
+  if (RE.q('c')) lookup(RE.q('c'));
+  if (RE.q('stop')) { code = RE.q('c'); setTimeout(stop, 300); }
   function fallbackMail(d) {
     var lines = Object.keys(d).filter(function (k) { return d[k] && k !== 'consent' && k !== 'accept' && k !== 'text_ok'; }).map(function (k) { return k + ': ' + d[k]; });
     var href = 'mailto:renov8ersllc@gmail.com?subject=' + encodeURIComponent('My answer to offer ' + (d.code || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
-    $('err').innerHTML = 'We couldn\'t send that just now. <a href="' + href + '">Email it to us instead</a> (everything is filled in), or call (516) 986-8621.';
+    $('err').innerHTML = 'We couldn\'t send that just now. <a href="' + href + '">Email it to us instead</a> (everything is filled in), or ' + CALL + '.';
     $('err').classList.add('show');
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); $('err').classList.remove('show');
-    var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
-    d.accept = d.decision === 'accept'; d.consent = $('consent').checked; d.text_ok = $('textok').checked && (d.phone || '').replace(/\D/g, '').length >= 10;
-    if (!d.name) return err('Please add your name.');
-    if (!d.email && (d.phone || '').replace(/\D/g, '').length < 10) return err('Please add an email or a phone number so we can reply.');
+    var d = { code: code }; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+    var phone = (d.phone || '').replace(/\D/g, '').length >= 10, offer = root.className === 'has-offer';
+    d.accept = offer && d.decision === 'accept'; d.consent = $('consent').checked; d.text_ok = $('textok').checked && phone;
     if (!d.address) return err('Please add the property address.');
-    if (!d.accept && !d.asking) return err('Please tell us the price that would work for you.');
+    if (offer && !d.accept && !d.asking) return err('Please tell us the price that would work for you.');
+    if (!d.name) return err('Please add your name.');
+    if (!d.email && !phone) return err('Please add an email or a phone number so we can reply.');
     if (!d.consent) return err('Please tick the box so we can contact you.');
     busy(true);
     RE.call('re-offer-reply', d).then(function (j) {
-      if (!j || !j.ok) { busy(false); return err((j && j.error) || 'Something went wrong. Please try again.'); }
+      if (!j || !j.ok) { busy(false); return err((j && j.error) || 'That didn\'t go through. Please try again.'); }
       var html = '<div class="done">' + TICK + '<h2>' + (j.result === 'accepted' ? 'Thank you. You\'re all set.' : 'Thank you.') + '</h2><p class="sub">' + RE.esc(j.message || '') + '</p>';
       if (j.offer && (j.result === 'countered' || j.result === 'final')) html += '<div class="big">' + RE.money(j.offer) + '</div><p class="fine">Our updated offer. The details are in your email.</p>';
-      if (j.sign) html += '<p style="margin-top:18px"><a class="btn btn-primary" href="' + RE.esc(j.sign) + '">Review and sign the agreement</a></p>';
-      $('formbox').innerHTML = html + '</div>'; window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (j.sign) html += '<p style="margin-top:18px"><a class="btn btn-primary" href="' + RE.esc(j.sign) + '">Read and sign the agreement</a></p>';
+      $('formbox').innerHTML = html + '</div>'; var s = $('stick'); if (s) s.remove(); $('answer').scrollIntoView();
     }).catch(function () { busy(false); fallbackMail(d); });
   });
 })();
