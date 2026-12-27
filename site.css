@@ -55,10 +55,9 @@ p { text-wrap: pretty; }
 .street::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 178px; background: url("street.svg") center bottom / auto 100% repeat-x; }
 .codebox { margin-top: 28px; max-width: 520px; }
 .codebox label { color: #fff; display: block; margin-bottom: 8px; font-size: 15.5px; }
-.codebox div { display: flex; gap: 10px; }
+.codebox .in { display: flex; gap: 10px; }
 .codebox input { flex: 1; min-width: 0; border: 0; min-height: 54px; font-size: 18px; letter-spacing: .04em; font-weight: 600; }
 .codebox .btn { min-height: 54px; white-space: nowrap; }
-.codebox .msg { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .28); color: #fff; }
 .jump { display: inline-block; margin-top: 18px; padding: 10px 0; font-weight: 600; }
 
 section { padding: 36px 0; }
@@ -93,7 +92,7 @@ input:hover, select:hover, textarea:hover { border-color: #aab0ba; }
 textarea { min-height: 104px; resize: vertical; }
 select { appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6672' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/16px no-repeat; padding-right: 38px; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 4px rgba(201, 131, 26, .16); }
-.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; align-items: end; }   /* a label on two lines never stretches the box beside it */
 .choice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 6px 0 16px; }
 .choice label { display: flex; gap: 11px; align-items: flex-start; padding: 15px; min-height: 64px; border: 1.5px solid var(--line2); border-radius: 12px; cursor: pointer; background: #fff;
   transition: border-color .15s ease, background-color .15s ease, transform .16s var(--ease); }
@@ -225,7 +224,7 @@ details.more > div { padding: 18px 16px 2px; }
 .how { padding: 72px 0; }
 .how .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 72px; align-items: start; }
 .how h2 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 14px; }
-.how .paper { box-shadow: var(--shadow); padding: 12px 32px; }
+.how .paper { box-shadow: var(--shadow); padding: 12px 32px 26px; }
 
 /* phone: the number and the answer stay in reach until the form is on screen */
 .stick { display: none; }
@@ -244,10 +243,10 @@ details.more > div { padding: 18px 16px 2px; }
 @media (max-width: 560px) {
   .ohero .acts .btn { width: 100%; }
   .big-amt { margin-top: 24px; font-size: clamp(60px, 19vw, 80px); }
-  .paper { padding: 24px 20px 20px; } .how .paper { padding: 6px 20px; }
+  .paper { padding: 24px 20px 20px; } .how .paper { padding: 6px 20px 22px; }
   .paper h2 { font-size: 23px; } .lines p { padding-right: 0; } .lines .t-offer b { font-size: 19px; } .lines .t-offer .a { font-size: 23px; }
   .hero.street { padding-bottom: 158px; } .street::after { height: 128px; }
-  .codebox div { flex-direction: column; } .codebox .btn { width: 100%; }
+  .codebox .in { flex-direction: column; } .codebox .btn { width: 100%; }
   .answer .wrap, .after { gap: 32px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -257,6 +256,7 @@ details.more > div { padding: 18px 16px 2px; }
 
 /* deals (and the town list on sell/) */
 .deals { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.deals > p { grid-column: 1 / -1; }
 .deal { display: block; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; transition: border-color .15s ease, transform .2s var(--ease); }
 .deal:hover { border-color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .deal:hover { transform: translateY(-2px); } }
