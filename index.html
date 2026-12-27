@@ -11,7 +11,7 @@
 if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'has-offer';</script>
 <link rel="preload" href="fonts/literata.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23143c46'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='12' fill='%23f0b44c' text-anchor='middle'%3ER8%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -26,7 +26,7 @@ if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'ha
   <p>We make a written cash offer and show you how we got to the number, line by line. No repairs, no showings, no commission.</p>
   <form class="codebox" id="cf" novalidate>
     <label for="code">Have a letter or email from us? Enter your offer code</label>
-    <div><input type="text" id="code" name="code" placeholder="R8-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-lamp" type="submit">See my offer</button></div>
+    <div class="in"><input type="text" id="code" name="code" placeholder="R8-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-lamp" type="submit">See my offer</button></div>
     <div class="msg err" id="cerr" role="alert"></div>
   </form>
   <a class="jump" href="#answer">No code? Tell us about the house</a>
@@ -113,10 +113,11 @@ if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'ha
 </div></footer>
 <script src="engine-config.js?v=1"></script>
 <script src="offer-codes.js?v=1"></script>
-<script src="site.js?v=2"></script>
+<script src="live-offers.js" onerror="void 0"></script>
+<script src="site.js?v=3"></script>
 <script>
 (function () {
-  var $ = function (id) { return document.getElementById(id); }, form = $('f'), root = document.documentElement, code = '', theirs = false;
+  var $ = function (id) { return document.getElementById(id); }, form = $('f'), root = document.documentElement, code = '', key = RE.q('k'), theirs = false, inbox = 'renov8ersllc@gmail.com';
   var TICK = '<div class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>', CALL = 'call (516) 986-8621';
   function err(m, id) { var e = $(id || 'err'); e.textContent = m; e.classList.add('show'); }
   function busy(on) { $('go').disabled = on; $('go').textContent = on ? 'Sending…' : 'Send my answer'; }
@@ -185,9 +186,14 @@ if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'ha
   function lookup(c) {
     code = c; if (!code) return;
     function miss(msg) { home(); $('code').value = code.toUpperCase(); err(msg, 'cerr'); }
-    function backup(msg) { RE.local(code).then(function (o) { if (o) setCard(o); else miss(msg); }); }
+    /* the copy kept on this site shows when the office can't be reached or takes over 3 seconds; the first answer wins */
+    var shown = false;
+    function show(o) { if (shown) return; shown = true; if (o.mail) inbox = o.mail; setCard(o); }
+    function copy() { return RE.local(code, key).then(function (o) { return o || (key ? RE.local(code) : null); }); }
+    function backup(msg) { copy().then(function (o) { if (o) show(o); else if (!shown) miss(msg); }); }
+    setTimeout(function () { if (!shown) copy().then(function (o) { if (o) show(o); }); }, 3000);
     RE.call('re-offer-lookup', { code: code }).then(function (j) {
-      if (j && j.ok) setCard(j); else if (j && j.closed) miss(j.error); else backup((j && j.error) || 'We couldn\'t find that code. Check the letter, or ' + CALL + '.');
+      if (j && j.ok) show(j); else if (j && j.closed) { shown = true; miss(j.error); } else backup((j && j.error) || 'We couldn\'t find that code. Check the letter, or ' + CALL + '.');
     }).catch(function () { backup('We couldn\'t load that offer right now. Try again in a minute, or ' + CALL + '.'); });
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (b) pick(b.getAttribute('data-pick')); });
@@ -196,8 +202,13 @@ if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'ha
   $('cf').addEventListener('submit', function (e) { e.preventDefault(); $('cerr').classList.remove('show'); var c = $('code').value.trim(); if (!c) return err('Enter the code from your letter or email. It starts with R8.', 'cerr'); lookup(c); });
   function stop(e) {
     if (e) e.preventDefault();
-    RE.call('re-offer-stop', { code: code }).catch(function () {});
-    $('formbox').innerHTML = '<div class="done">' + TICK + '<h2>Understood.</h2><p class="sub">We won\'t contact you about this property again.</p></div>';
+    function done(h, p) { $('formbox').innerHTML = '<div class="done">' + TICK + '<h2>' + h + '</h2><p class="sub">' + p + '</p></div>'; }
+    done('One moment', 'Taking you off the list.');
+    RE.call('re-offer-stop', { code: code }).then(function () { done('Understood.', 'We won\'t contact you about this property again.'); }).catch(function () {
+      /* never say it's done when it didn't arrive */
+      var href = 'mailto:' + inbox.replace(/\s/g, '') + '?subject=' + encodeURIComponent('STOP ' + code.toUpperCase()) + '&body=' + encodeURIComponent('STOP. Please don\'t contact me about offer ' + code.toUpperCase() + ' again.');
+      $('formbox').innerHTML = '<h2>One more tap</h2><p class="sub">Your network didn\'t let that through. Send it by email and you\'re off the list.</p><p><a class="btn btn-primary" href="' + href + '">Email us STOP</a></p>';
+    });
     var s = $('stick'); if (s) s.remove();
     $('answer').scrollIntoView();
   }
@@ -206,7 +217,7 @@ if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'ha
   if (RE.q('stop')) { code = RE.q('c'); setTimeout(stop, 300); }
   function fallbackMail(d) {
     var lines = Object.keys(d).filter(function (k) { return d[k] && k !== 'consent' && k !== 'accept' && k !== 'text_ok'; }).map(function (k) { return k + ': ' + d[k]; });
-    var href = 'mailto:renov8ersllc@gmail.com?subject=' + encodeURIComponent('My answer to offer ' + (d.code || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
+    var href = 'mailto:' + inbox.replace(/\s/g, '') + '?subject=' + encodeURIComponent('My answer to offer ' + (d.code || '')) + '&body=' + encodeURIComponent(lines.join('\n'));
     $('err').innerHTML = 'We couldn\'t send that just now. <a href="' + href + '">Email it to us instead</a> (everything is filled in), or ' + CALL + '.';
     $('err').classList.add('show');
   }
