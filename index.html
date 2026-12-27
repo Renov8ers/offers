@@ -114,7 +114,7 @@ if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'ha
 <script src="engine-config.js?v=1"></script>
 <script src="offer-codes.js?v=1"></script>
 <script src="live-offers.js" onerror="void 0"></script>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); }, form = $('f'), root = document.documentElement, code = '', key = RE.q('k'), theirs = false, inbox = 'renov8ersllc@gmail.com';
@@ -159,7 +159,7 @@ if (/[?&]c=[^&]/.test(location.search)) document.documentElement.className = 'ha
     $('o-addr').textContent = o.address; $('o-town').textContent = [o.city, o.state].filter(Boolean).join(', ');
     $('address').value = [o.address, o.city, o.state].filter(Boolean).join(', ');
     if (o.offer) {
-      RE.countUp($('o-amt'), o.offer); $('offered').value = RE.money(o.offer); $('k-amt').textContent = RE.money(o.offer);
+      $('o-amt').textContent = RE.money(o.offer); $('offered').value = RE.money(o.offer); $('k-amt').textContent = RE.money(o.offer);
       $('o-close').textContent = 'Paid in full at closing, in about ' + (o.close_days || 30) + ' days or on ' + (theirs ? 'the date the sale needs.' : 'the date you choose.');
       pick('accept');
     } else {
