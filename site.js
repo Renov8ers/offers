@@ -20,11 +20,6 @@
   function money(n) { n = Number(n) || 0; return '$' + Math.round(n).toLocaleString('en-US'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function q(k) { return new URLSearchParams(location.search).get(k) || ''; }
-  function countUp(el, to) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = money(to); return; }
-    var t0 = performance.now(), d = 900;
-    (function f(t) { var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = money(to * e); if (p < 1) requestAnimationFrame(f); })(t0);
-  }
   function pad(canvas) {
     var g = canvas.getContext('2d'), drawing = false, inked = false;
     function size() { var r = canvas.getBoundingClientRect(); canvas.width = r.width * 2; canvas.height = r.height * 2;
@@ -65,5 +60,5 @@
           .then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
       }).catch(function () { return null; });
   }
-  window.RE = { call: call, money: money, esc: esc, q: q, pad: pad, countUp: countUp, local: local };
+  window.RE = { call: call, money: money, esc: esc, q: q, pad: pad, local: local };
 })();
